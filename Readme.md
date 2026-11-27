@@ -373,6 +373,62 @@ only library (see Dependencies).
   why unreadable statistics are not overwritten or why focus stays on the menu
   button
 
+## Accessibility
+
+The site aims at WCAG 2.2 level AA and follows the patterns of the WAI-ARIA
+Authoring Practices. Results and known gaps are listed under Testing.
+
+- Structure:
+  - `lang="de"` on every page, one `<h1>` per page, landmarks, and labeled
+    sections (see HTML)
+  - A skip link "Zum Hauptinhalt springen" is the first Tab stop on every page
+    and moves the focus to `<main>`
+  - Images have an `alt` text; decorative icons are hidden with
+    `aria-hidden="true"`
+- Navigation:
+  - The menu button below 768 px follows the disclosure pattern:
+    `aria-expanded`, `aria-controls`, and a label that changes between "Menü
+    öffnen" and "Menü schließen"; Escape closes the menu
+  - The link of the current page is marked with `aria-current="page"` and shown
+    in bold
+- Keyboard:
+  - All functions can be used without a mouse, including both games, the zoom
+    controls, and the dialogs; the keys are listed on the instruction pages
+  - The Minesweeper board uses a roving `tabindex`: only one cell is in the Tab
+    order, and the arrow keys move between the cells, so a 100 × 100 board does
+    not need 10,000 Tab presses
+  - Game shortcuts are ignored while a form field or a dialog has the focus
+  - `:focus-visible` shows an outline of 0.2rem in a contrasting color
+- Screen reader information:
+  - Game status, settings messages, and the zoom level are live regions
+    (`role="status"` or `<output>` with `aria-live="polite"`)
+  - Minesweeper cells are buttons whose `aria-label` contains the coordinate
+    and the state, for example "Unaufgedecktes Feld …"; 2048 tiles have a label
+    with their value
+  - The mode buttons are toggle buttons with `aria-pressed`; the Check button
+    announces its remaining charges; icon-only buttons have an `aria-label`
+    and a `title`; "3/3" extra lives are read as "3 von 3"
+  - Form fields in the settings have a `<label>`, help texts linked with
+    `aria-describedby`, and `aria-invalid` with an error message below the
+    field; after an invalid submission, the focus moves to the first invalid
+    field
+  - Dialogs use the native modal `<dialog>` element, which keeps the focus
+    inside and closes with Escape
+- Visual design:
+  - Text, control borders, and icons meet the contrast ratios of WCAG 1.4.3
+    and 1.4.11 in all three color schemes (see the contrast audit under
+    Testing)
+  - Information is not shown by color alone: the selected mode has a thicker
+    rim and bubbles, wrong flags are crossed out, and numbers stay readable
+    without color
+  - Touch targets: below 768 px, the Minesweeper game buttons are 44 to 48 px
+    in size; the "Farbschema" select, the settings fields, and the dialog
+    buttons are at least 44 px high. Board cells are at least 2rem and can be
+    enlarged with the zoom
+  - Animations and transitions respect `prefers-reduced-motion`, with one
+    exception (see Open findings)
+  - Browser zoom up to 300 % was tested (see Responsive layout under Testing)
+
 ## Refactoring
 
 Larger refactorings were made in separate commits (`refactor`, `perf`, or
