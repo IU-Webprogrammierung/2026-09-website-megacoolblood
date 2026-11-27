@@ -476,6 +476,34 @@ Before a refactoring is committed,
 [the visual regression check](tests/visual-regression-check.mjs) compares it
 with the last commit (see Testing).
 
+## Git workflow
+
+- The project started with the GitHub Classroom repository in September 2026
+  and has over 300 commits, made regularly over all three phases
+- Commit messages follow
+  [Conventional Commits](https://www.conventionalcommits.org/):
+  `type(scope): description` in the imperative, for example
+  `fix(minesweeper): use data attributes for cell coordinates`
+  - Types: `feat`, `fix`, `style`, `refactor`, `docs`, `test`, `perf`,
+    `build`, `chore`, and `revert`
+  - Scopes name the affected part, most often `minesweeper`, `2048`, `readme`,
+    `navigation`, `accessibility`, and `theme`
+  - A commit contains one change, so it can be reviewed, found with
+    `git bisect`, and reverted on its own; where the subject is not enough, a
+    body explains the reason
+  - Only the first commits, made before this convention was adopted, do not
+    follow it
+- Branches:
+  - Features, fixes, and refactorings were developed on their own branches,
+    for example `implementation-of-panzoom`, `theme-dark`, `web-component`, or
+    `progressive-web-application`; the branches remain on GitHub
+  - `dev` collects finished branches; `main` only receives tested states from
+    `dev`
+- Tags mark the submitted states of the phases; `v1.0.0` is the first
+  submission
+- Formatting is checked with `npm run format:check`, and refactorings are
+  compared with the visual regression check before they are committed
+
 ## Testing
 
 All tests were run manually in November 2026 on the version published on
