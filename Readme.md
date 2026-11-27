@@ -4,6 +4,22 @@ LycheeLab is a static website with progressive web application features.
 The project was created as part of the IU Web Programming course using
 semantic HTML, custom CSS, and vanilla JavaScript.
 
+## Contents
+
+- [Pages](#pages)
+- [Project structure](#project-structure)
+- [Dependencies](#dependencies)
+- [Development](#development)
+- [Features](#features)
+- [Responsive design](#responsive-design)
+- [HTML, CSS, and JavaScript](#html-css-and-javascript)
+- [Accessibility](#accessibility)
+- [Refactoring](#refactoring)
+- [Git workflow](#git-workflow)
+- [Testing](#testing)
+- [Browser support](#browser-support)
+- [Acknowledgements](#acknowledgements)
+
 ## Pages
 
 The site consists of 10 linked pages in German. The site header links the
