@@ -515,8 +515,8 @@ with the last commit (see Testing).
     `progressive-web-application`; the branches remain on GitHub
   - `dev` collects finished branches; `main` only receives tested states from
     `dev`
-- Tags mark the submitted states of the phases; `v1.0.0` is the first
-  submission
+- Annotated tags mark the submitted states of the phases: `v1.0.0` the first
+  submission and `v2.0.0` the second
 - Formatting is checked with `npm run format:check`, and refactorings are
   compared with the visual regression check before they are committed
 
