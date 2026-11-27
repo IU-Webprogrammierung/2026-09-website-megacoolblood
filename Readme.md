@@ -516,7 +516,7 @@ with the last commit (see Testing).
   - `dev` collects finished branches; `main` only receives tested states from
     `dev`
 - Annotated tags mark the submitted states of the phases: `v1.0.0` the first
-  submission and `v2.0.0` the second
+  submission, `v2.0.0` the second, and `v3.0.0` the final submission
 - Formatting is checked with `npm run format:check`, and refactorings are
   compared with the visual regression check before they are committed
 
