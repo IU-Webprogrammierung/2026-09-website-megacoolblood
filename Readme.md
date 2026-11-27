@@ -261,6 +261,48 @@ tests/                   browser checks in headless Chrome
     therefore one page load behind
   - Without service worker support, the site works as before, only not offline
 
+## Responsive design
+
+The pages are designed for widths from 360 to 1920 px. The styles are written
+mobile first: the base rules apply to small screens, and media queries add the
+wider layout.
+
+- Main breakpoint at 768 px (`@media (min-width: 768px)` in `css/style.css`):
+  - Below: the site navigation, the game navigation, and the "Farbschema"
+    select are in a menu that opens below the header with a menu button
+  - From 768 px: the menu button is hidden, and the navigation, game
+    navigation, and select are shown side by side in the header, separated by
+    vertical lines
+  - `js/components.js` follows the same breakpoint with
+    `matchMedia('(max-width: 767px)')` and closes an open menu when the width
+    crosses it
+- Additional breakpoints on the Minesweeper game page (`css/minesweeper.css`):
+  - Below 768 px: immersive mode (see Minesweeper); the mode buttons only show
+    their icons, their labels stay available to screen readers as visually
+    hidden text, and the mode, zoom, and restart buttons are 48 × 48 px
+  - Up to 480 px: the zoom and mode buttons shrink to 44 × 44 px so they fit
+    in one row, and the status message is limited to two lines (`2lh`) and
+    scrolls instead of pushing the board down
+  - Up to 40rem height: smaller vertical spacing for phones in landscape
+- Layouts that adapt without breakpoints:
+  - The game cards on the overview and the statistics cards use CSS Grid with
+    `repeat(auto-fit, minmax(…, 1fr))`, so they show one column on phones and
+    several columns side by side on wider screens
+  - The game header, game controls, and footer use Flexbox with `flex-wrap`,
+    so their items wrap into new lines when space runs out
+  - The content is limited to `72rem` and centered on wide screens
+  - `clamp()` and `min()` scale the padding of the game panel and the images
+    with the viewport
+- Mobile details:
+  - `100svh` instead of `100vh`, so the page height does not jump when the
+    mobile browser bar appears or disappears
+  - `env(safe-area-inset-*)` keeps the Minesweeper game page and the menu
+    button in immersive mode clear of notches and rounded display corners
+  - The glow on hover only applies with `@media (hover: hover)`, so it does not
+    stick after a tap on touch screens
+  - The Minesweeper board can be panned and zoomed with Panzoom, so boards up
+    to 100 × 100 cells stay usable on small screens
+
 ## Refactoring
 
 Larger refactorings were made in separate commits (`refactor`, `perf`, or
