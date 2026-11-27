@@ -303,6 +303,76 @@ wider layout.
   - The Minesweeper board can be panned and zoomed with Panzoom, so boards up
     to 100 × 100 cells stay usable on small screens
 
+## HTML, CSS, and JavaScript
+
+No CSS framework, preprocessor, or JavaScript framework is used. Panzoom is the
+only library (see Dependencies).
+
+### HTML
+
+- Every page has `lang="de"`, a viewport meta tag, a descriptive `<title>`, a
+  favicon, and the web app manifest
+- Landmarks: `<header>`, `<main>`, and `<footer>` on every page; `<nav>`
+  elements with their own `aria-label` for the main navigation, the links on
+  each game card, and the legal links in the footer, and a game navigation with
+  `role="navigation"` inside the main navigation
+- `<section>` elements labeled by their heading with `aria-labelledby`; the
+  game panels have their own `<header>` and `<footer>` for status and controls
+- `<dialog>` opened with `showModal()` and a `<form method="dialog">` for the
+  restart confirmation and the win message
+- Minesweeper settings form with `<fieldset>`, `<legend>`, `<label>`, number
+  inputs, and checkboxes; `novalidate` replaces the browser bubbles with an
+  error message below each invalid field
+- Description lists (`<dl>`) for the game header values, the statistics, and
+  the keyboard controls; `<kbd>` for keys in the instructions; `<output>` for
+  the zoom level
+- The custom element `<lycheelab-include>` inserts the shared header and footer
+  (see Refactoring)
+
+### CSS
+
+- 82 custom properties: shared colors, spacing, and the content width in
+  `:root`, and component variables such as `--cell-size` and the cell colors of
+  the Minesweeper board or `--button-glow` for the buttons
+- `light-dark()` with `color-scheme` and `[data-theme]` selectors for the
+  light, dark, and OLED schemes (see Color scheme)
+- Native CSS nesting with `&` to group the rules of a component
+- CSS Grid for the card layouts, the game boards, and the game header below
+  768 px; Flexbox for the header, navigation, footer, and controls; `gap`
+  instead of margins between items; `aspect-ratio` keeps the 2048 board square
+- Selectors: `:where()` keeps the shared button style easy to override,
+  `:is()` and `:not()` with selector lists, `:has()` for the footer in
+  immersive mode, `:focus-visible` for the keyboard focus, and attribute
+  selectors that style ARIA states such as `[aria-expanded='true']`,
+  `[aria-pressed='true']`, and `[aria-current='page']`, so the look always
+  matches the announced state
+- Icons as SVG `mask-image` filled with `currentColor`; buttons drawn with
+  layered linear and radial gradients
+- Transitions, the individual `scale` property, and a `@keyframes` animation
+  for the win dialog, all limited to `prefers-reduced-motion: no-preference`
+  except the menu icon (see Open findings)
+- Modern units and functions: `clamp()`, `min()`, `calc()`, `svh`, `dvh`, `lh`,
+  and `env()`; `font-variant-numeric: tabular-nums` keeps changing numbers from
+  shifting; `::backdrop` darkens the page behind dialogs; `accent-color` colors
+  the checkboxes
+
+### JavaScript
+
+- Vanilla JavaScript in classic scripts loaded with `defer`; only Panzoom is
+  loaded as an ES module with a dynamic `import()` when the Minesweeper board
+  is created
+- Browser APIs: `localStorage` for settings, saved games, and statistics; the
+  `storage` event and a `CustomEvent` to sync the color scheme;
+  `matchMedia()` for the breakpoint, the system color scheme, and reduced
+  motion; `fetch()` and Custom Elements for the header and footer; Pointer
+  Events for mouse and touch input; `visibilitychange` to pause the
+  playing time; Service Worker and Cache API for offline use
+- The game logic is split into files with one task each, for example mine
+  placement without DOM access in `js/minesweeper/mine-placement.js`
+- Comments explain decisions that are not obvious from the code, for example
+  why unreadable statistics are not overwritten or why focus stays on the menu
+  button
+
 ## Refactoring
 
 Larger refactorings were made in separate commits (`refactor`, `perf`, or
