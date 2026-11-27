@@ -4,6 +4,43 @@ LycheeLab is a static website with progressive web application features.
 The project was created as part of the IU Web Programming course using
 semantic HTML, custom CSS, and vanilla JavaScript.
 
+## Pages
+
+The site consists of 10 linked pages in German. The site header links the
+overview and both games, a game navigation in the header links the pages of the
+current game, and the footer links the legal pages:
+
+- `index.html`: overview with a card, preview image, and links for each game
+- Minesweeper (`pages/minesweeper/`): game, instructions, settings, and
+  statistics
+- 2048 (`pages/2048/`): game, instructions, and statistics
+- `pages/impressum.html` and `pages/datenschutz.html`: legal notice and privacy
+  policy
+
+## Project structure
+
+```text
+index.html               overview page
+manifest.webmanifest     web app manifest
+sw.js                    service worker for offline use
+components/              header and footer, inserted into every page
+pages/                   legal pages and one folder per game, each with a
+                         subnavigation.html for the game navigation
+css/style.css            shared styles, color scheme, header, footer, buttons
+css/minesweeper.css      Minesweeper pages
+css/2048.css             2048 pages
+js/theme.js              color scheme, runs before the stylesheets
+js/components.js         <lycheelab-include> custom element and navigation
+js/pwa.js                service worker registration
+js/minesweeper/          game, mine placement, difficulties, saved games,
+                         settings, and statistics
+js/2048/                 game and statistics
+assets/icons/            SVG icons, used as CSS masks
+assets/images/           logo, game previews, and app icons
+assets/vendor/           vendored Panzoom build and license
+tests/                   browser checks in headless Chrome
+```
+
 ## Dependencies
 
 - `@panzoom/panzoom` 4.6.2 (MIT), from
